@@ -36,4 +36,4 @@
 
 - SOUL.md 加了两条硬流程：① 拆卡前必须 `skill_view('kanban-orchestration')`；② 建卡必须让 worker 知道代码在哪（优先 workspace_kind=dir + workspace_path，`<项目名>` 变量不写死）。
 - skill（kanban-orchestration）补：改签名连锁、getter 幂等、backup 核对 git、预建 review 卡无法 request_changes、worktree 误删、dir workspace。
-- 项目自包含文档：agent123/AGENTS.md（自加载）+ README + DESIGN + PROJECT_LOG + 打结/ 都已进仓库。
+- 项目自包含文档：agents/AGENTS.md（自加载）+ README + DESIGN + PROJECT_LOG + 打结/ 都已进仓库。

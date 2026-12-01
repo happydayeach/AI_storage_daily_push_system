@@ -4,7 +4,7 @@
      docs/index.html 是上次完整流水线 render_html 的产物（30 张真实卡片），
      本脚本直接从 HTML 反解出 DeepReport，复用 render_push_message 渲染后推送。
 
-用法（在 agent123 目录下）：
+用法（在 agents 目录下）：
     .venv/bin/python scripts/manual_push.py                 # 默认 europe_storage + 竞对信号保持原样
     .venv/bin/python scripts/manual_push.py nordic_education # 指定主题
     .venv/bin/python scripts/manual_push.py europe_storage empty  # 竞对信号清空（测短正文多篇）

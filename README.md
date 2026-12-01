@@ -23,7 +23,7 @@ Tavily 检索 → LLM 提炼(相关性过滤+双标签) → 去重 → 深度分
 ## 运行
 
 ```bash
-cd agent123
+cd agents
 # 依赖见 .env（DEEPSEEK_API_KEY / TAVILY_API_KEY / PUSHPLUS_TOKEN）
 THEME=europe_storage .venv/bin/python -m src.main    # 跑完整流水线
 .venv/bin/python -m pytest -q                         # 全量测试
@@ -44,11 +44,11 @@ THEME=europe_storage .venv/bin/python -m src.main    # 跑完整流水线
 
 ## 文档索引
 
-- `agent123/AGENTS.md`：项目专属约定 + pitfall + 上手速览（agent 自加载）
+- `agents/AGENTS.md`：项目专属约定 + pitfall + 上手速览（agent 自加载）
 - `DESIGN.md`：架构 + config 结构 + 关键决策
 - `PROJECT_LOG.md`：项目经验沉淀
 - `打结/`：项目状态 + 下一步
 
 ## 给 agent 的快速上手
 
-进项目先读 `agent123/AGENTS.md`（自加载），它覆盖了怎么跑、约定、坑、架构速览。
+进项目先读 `agents/AGENTS.md`（自加载），它覆盖了怎么跑、约定、坑、架构速览。

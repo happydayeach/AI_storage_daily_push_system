@@ -159,7 +159,7 @@ def test_main_continues_after_qa_failure_and_writes_rendered_outputs(monkeypatch
     assert loaded_theme_ids == ["nordic_education"]
     output = tmp_path / "output"
     assert (tmp_path / "docs" / "index.html").is_file()
-    saved = json.loads((output / "agent123_result.json").read_text(encoding="utf-8"))
+    saved = json.loads((output / "agents_result.json").read_text(encoding="utf-8"))
     assert saved["qa"] == {"passed": False, "valid": 0, "total": 1, "issues": ["报告 Acme 动态 缺少或为空: sections.背景"]}
     assert len(requests) == 1
 
@@ -177,7 +177,7 @@ def test_daily_workflow_is_valid_and_configures_scheduled_secret_backed_pipeline
     assert workflow["jobs"]["briefing"]["permissions"] == {"contents": "write"}
     assert "THEME: europe_storage" in workflow_text
     assert "LLM_PROVIDER: deepseek" in workflow_text
-    assert "git add docs/ agent123/output/" in workflow_text
+    assert "git add docs/ agents/output/" in workflow_text
     assert "git push origin HEAD:" in workflow_text
     for secret_name in ("DEEPSEEK_API_KEY", "TAVILY_API_KEY", "PUSHPLUS_TOKEN"):
         assert f"${{{{ secrets.{secret_name} }}}}" in workflow_text

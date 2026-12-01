@@ -354,7 +354,7 @@ Agent 1 不再通过 LLM 联网搜索，而是直接调用 Tavily Search API：
 ├── story_store/
 │   └── stories.json                    # 历史 Story 库（持久化）
 ├── output/
-│   └── agent123_result.json            # Agent 1-3 每日输出
+│   └── agents_result.json            # Agent 1-3 每日输出
 ├── src/
 │   ├── __init__.py
 │   ├── main.py                         # 主流程编排
@@ -367,7 +367,7 @@ Agent 1 不再通过 LLM 联网搜索，而是直接调用 Tavily Search API：
 │   ├── agent3_dedupe.py                # 去重聚类
 │   └── utils.py                        # 工具函数（日期、日志等）
 ├── tests/
-│   └── test_agent123.py                # 单元测试（可选）
+│   └── test_agents.py                # 单元测试（可选）
 ├── .env.example                        # 环境变量模板
 ├── requirements.txt
 └── README.md

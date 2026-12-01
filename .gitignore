@@ -1,6 +1,6 @@
 # secrets
 .env
-agent123/.env
+agents/.env
 *.env
 
 # python

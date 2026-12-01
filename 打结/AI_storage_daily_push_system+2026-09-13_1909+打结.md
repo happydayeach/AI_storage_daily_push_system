@@ -2,7 +2,7 @@
 
 > 打结时间：2026-09-13 19:09（Sunday）
 > 项目：AI_storage_daily_push_system（「AI 每日情报简报系统」）
-> 本地：`/tmp/AI_storage_daily_push_system`（代码在 `agent123/`）
+> 本地：`/tmp/AI_storage_daily_push_system`（代码在 `agents/`）
 > 远程：`happydayeach/AI_storage_daily_push_system`（**public**，main 分支）
 > 前端页面：https://happydayeach.github.io/AI_storage_daily_push_system/
 > 打结人：coder（开发项目经理）

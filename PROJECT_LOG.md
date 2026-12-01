@@ -1,10 +1,10 @@
 # AI_storage_daily_push_system — 项目经验沉淀
 
 ## 项目背景
-「AI 每日情报简报系统」Agent 1+2+3 链路(检索 → 提炼 → 去重)。仓库:`happydayeach/AI_storage_daily_push_system`,本地 `/tmp/AI_storage_daily_push_system`,代码在 `agent123/`。
+「AI 每日情报简报系统」Agent 1+2+3 链路(检索 → 提炼 → 去重)。仓库:`happydayeach/AI_storage_daily_push_system`,本地 `/tmp/AI_storage_daily_push_system`,代码在 `agents/`。
 
 ## 本次接手时的现状(诊断结论)
-- `src/models.py`、`src/utils.py`、`tests/test_agent123.py`、`output/agent123_result.json`、`story_store/stories.json` 全为空文件(1 字节)。
+- `src/models.py`、`src/utils.py`、`tests/test_agents.py`、`output/agents_result.json`、`story_store/stories.json` 全为空文件(1 字节)。
 - 4 个数据模型 RawArticle/ExtractedEvent/StoryRecord/DedupResult 被 21 处 import 引用却未定义 → 整条链 ImportError。
 - `requirements.txt` 空,依赖未声明。
 - **设计说明书 v2.0 的「DeepSeek 原生联网(`enable_search`)」根本不存在**——DeepSeek 官方 API 无此参数,OpenAI SDK 也无。这是设计核心前提错误。
@@ -81,15 +81,15 @@
 ### Slice G：部署（GitHub Actions + Pages）
 - `.github/workflows/daily.yml`：cron `0 6 * * *` + workflow_dispatch + `permissions.contents: write` + 跑 `python -m src.main` + commit 回仓库。
 - **3 个 Critical 坑（review 实机抓出，workflow 每次运行必失败）**：
-  1. `working-directory: agent123` 使 main.py 写 `agent123/docs/`，但提交步在仓库根 `git add docs/` → `fatal: pathspec`。修：HTML 用绝对路径（`os.path.dirname×3(abspath(__file__))`）写**仓库根** `docs/`。
-  2. `.gitignore` 忽略 `agent123/output/` 但该目录下 `agent123_result.json` 已跟踪 → `git add` 退出码 1，`bash -eo pipefail` 终止提交步。修：删 `.gitignore` 的 output 忽略规则（结果 JSON 本就该持久化跟踪）。
+  1. `working-directory: agents` 使 main.py 写 `agents/docs/`，但提交步在仓库根 `git add docs/` → `fatal: pathspec`。修：HTML 用绝对路径（`os.path.dirname×3(abspath(__file__))`）写**仓库根** `docs/`。
+  2. `.gitignore` 忽略 `agents/output/` 但该目录下 `agents_result.json` 已跟踪 → `git add` 退出码 1，`bash -eo pipefail` 终止提交步。修：删 `.gitignore` 的 output 忽略规则（结果 JSON 本就该持久化跟踪）。
   3. `actions/checkout@v4` 检出 detached HEAD，裸 `git push` 报错。修：`git push origin HEAD:${{ github.ref_name }}`。
 - **Actions Runner 无 codex OAuth**（`~/.codex/auth.json` 只在本地）→ `LLM_PROVIDER` 固定 `deepseek`。
 - **GitHub Free plan 不支持 private repo Pages**（HTTP 422「Your current plan does not support GitHub Pages」）。最终决策：暂不启用 Pages，只跑 Actions 生成 HTML/JSON。
 
 ### 端到端真实验证成功
 - 手动 `workflow_dispatch` 触发 run `34764419815`，全 job 绿（8m50s），真实 Tavily 检索 + DeepSeek 分析跑通。
-- workflow 自动 commit `chore: daily briefing 2026-09-13`，`docs/index.html` + `agent123/output/agent123_result.json` 入库 main 分支。
+- workflow 自动 commit `chore: daily briefing 2026-09-13`，`docs/index.html` + `agents/output/agents_result.json` 入库 main 分支。
 
 ### 编排教训（orchestrator）
 - 建 dev→review→tester 依赖链时，**tester 卡的 parents 必须是 review 卡**（链是 dev→review→tester），不是 dev 卡。并行建 review+tester 卡时 review id 未返回，易误填 dev id；应串行建卡，或用 `kanban_link` 事后补连 tester→review 边。

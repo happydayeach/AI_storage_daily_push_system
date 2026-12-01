@@ -4,7 +4,7 @@
 存成稳定的 JSON，供 manual_push.py 直接读取做推送模拟——不用重新做 LLM 分析，
 也不用再依赖 docs/index.html 的 HTML 格式（它每天会被 GitHub Actions 重新生成、格式可能变）。
 
-用法（在 agent123 目录下）：
+用法（在 agents 目录下）：
     .venv/bin/python scripts/freeze_real_cards.py
 """
 import json

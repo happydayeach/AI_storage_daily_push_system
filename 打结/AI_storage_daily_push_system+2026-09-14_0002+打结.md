@@ -25,7 +25,7 @@
 - **项目仓库文档**（项目专属）：AGENTS.md（自加载）+ README + DESIGN + PROJECT_LOG + 打结文件
 
 **落地成果：**
-- `agent123/AGENTS.md`（自加载）：项目专属约定（换主题/Tavily英文检索）+ pitfall 5 条 + 通用约定落地 + 架构速览
+- `agents/AGENTS.md`（自加载）：项目专属约定（换主题/Tavily英文检索）+ pitfall 5 条 + 通用约定落地 + 架构速览
 - `README.md` + `DESIGN.md`：项目概述/部署/换主题 + 架构/config结构/关键决策
 - `PROJECT_LOG.md` + `打结/`：从 coder profile 目录挪进项目仓库（经验跟着项目走）
 - commit `4160f37` 已 push

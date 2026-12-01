@@ -24,7 +24,7 @@ THEME=<theme_id> .venv/bin/python -m src.main          # 跑完整流水线（�
 要验证推送效果时，**不要跑完整流水线**（会重新调 Tavily + DeepSeek，耗时烧钱还污染 story_store）。用现成脚本直接读真实卡片数据 → 渲染 → pushplus 发微信，零额外成本、秒级：
 
 ```bash
-cd agent123
+cd agents
 .venv/bin/python scripts/manual_push.py                     # 默认 europe_storage + 竞对信号保持原样
 .venv/bin/python scripts/manual_push.py nordic_education    # 指定主题
 .venv/bin/python scripts/manual_push.py europe_storage empty  # 竞对信号清空（测短正文多放几篇）

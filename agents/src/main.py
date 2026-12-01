@@ -178,9 +178,9 @@ def main():
         },
     }
     os.makedirs("output", exist_ok=True)
-    with open("output/agent123_result.json", "w", encoding="utf-8") as f:
+    with open("output/agents_result.json", "w", encoding="utf-8") as f:
         json.dump(output_data, f, indent=2, ensure_ascii=False)
-    logger.info("Results saved to output/agent123_result.json")
+    logger.info("Results saved to output/agents_result.json")
 
 if __name__ == "__main__":
     main()
