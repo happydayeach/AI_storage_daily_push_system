@@ -10,7 +10,7 @@
 ## 怎么跑 / 怎么测
 
 ```bash
-cd agent123
+cd agents
 THEME=<theme_id> .venv/bin/python -m src.main          # 跑完整流水线（默认 europe_storage）
 .venv/bin/python -m pytest -q                            # 全量测试
 ```
